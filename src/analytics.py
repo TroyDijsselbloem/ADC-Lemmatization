@@ -5,9 +5,15 @@ from collections import Counter
 from nltk.tokenize import word_tokenize
 from nltk.corpus import wordnet
 nltk.download('wordnet')
-
+# list of imports, the first three could technically be reduced to specific functions to reduce time.
 
 def get_pos_frequency(tokens: list) -> Counter:
+    """
+    Gets the frequency of the Part of Speech tags
+    :param tokens: list
+    :return: Counter object
+    """
+    # tracks each pos and employs it within a Counter object
     synsets = [wordnet.synsets(token) for token in tokens]
     pos_tags = []
     for synset in synsets:
@@ -15,7 +21,7 @@ def get_pos_frequency(tokens: list) -> Counter:
             pos_tags.append(synset[0].pos())
     return Counter(pos_tags)
 
-
+# retrieves the original, stemmed and lemmatized resumes
 resume_file = open('../assets/resume.txt', 'r')
 resume = resume_file.read().lower()
 resume_file.close()

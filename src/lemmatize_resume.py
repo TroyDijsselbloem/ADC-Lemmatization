@@ -1,12 +1,13 @@
 from src.Lemmatizer import Lemmatizer
 import pickle
 
-
+# instantiates a lemmatizer and gets the resume
 lemmatizer = Lemmatizer()
 resume_file = open('../assets/resume.txt')
 resume = resume_file.read().lower()
 resume_file.close()
 
+# lemmatizes the resume and stores it
 resume_lemmatized = lemmatizer.lemmatize_document(resume)
 pickle.dump(resume_lemmatized, open('../assets/resume_lemmatized.p', 'wb'))
 

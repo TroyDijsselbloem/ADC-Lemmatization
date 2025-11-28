@@ -1,11 +1,13 @@
 from src.PorterStemmer import PorterStemmer
 import pickle
 
+# instantiates the porterstemmer and retrieves the resume
 stemmer = PorterStemmer()
 resume_file = open('../assets/resume.txt', 'r')
 resume = resume_file.read().lower()
 resume_file.close()
 
+# stems the resume and stores it
 resume_stemmed = stemmer.stem_document(resume)
 pickle.dump(obj=resume_stemmed, file=open('../assets/resume_stemmed.p', 'wb'))
 

@@ -15,17 +15,29 @@ class PorterStemmer:
         self._tokenizer = Tokenizer()
 
     def is_vowel(self, letter):
+        """
+        Returns true if the given letter is in the vowels list.
+        :param letter: str
+        :return: bool
+        """
         return letter in self.vowels
 
     def is_consonant(self, index):
-        """:returns True if word[index] is a consonant."""
+        """
+        Returns true if the word[index] is a consonant.
+        :param index: int
+        :return: bool
+        """
+        # check if it's not a vowel
         if self.is_vowel(self.word[index]):
             return False
+        # check if y where it is in the word
         if self.word[index] == 'y':
             if index == self.start:
                 return True
             else:
                 return not self.is_consonant(index - 1)
+        # leftover case must be a consonant
         return True
 
     def m(self):
@@ -133,6 +145,7 @@ class PorterStemmer:
            messing   ->  mess
            meetings  ->  meet
         """
+        # simply filters for all English formations
         if self.word[self.end] == 's':
             if self.ends_with("sses"):
                 self.end = self.end - 2
@@ -169,6 +182,7 @@ class PorterStemmer:
         so -ization ( = -ize plus -ation) maps to -ize etc. note that the
         string before the suffix must give m() > 0.
         """
+        # filters through different English formations
         if self.word[self.end - 1] == 'a':
             if self.ends_with("ational"):
                 self.replace_morpheme("ate")
@@ -332,21 +346,44 @@ class PorterStemmer:
             self.end = self.end - 1
 
     def stem_document(self, document):
+        """
+        Method to stem a document.
+        :param document: str
+        :return: str
+        """
         result = []
         for line in document.split('\n'):
             result.append(self.stem_sentence(line))
         return '\n'.join(result)
 
     def alphabetic(self, word):
+        """
+        Method to keep only alphabetic characters.
+        :param word: str
+        :return: str
+        """
         return ''.join([letter if letter.isalpha() else '' for letter in word])
 
     def stem_sentence(self, sentence):
+        """
+        Method to stem a sentence.
+        :param sentence: str
+        :return: str
+        """
+        # tokenizes the sentence and stems each word.
         result = []
         for word in self._tokenizer.tokenize(sentence):
             result.append(self.stem_word(word))
+        # recombines and returns the result
         return ' '.join(result)
 
     def stem_word(self, word):
+        """
+        Method to stem a word.
+        :param word: str
+        :return: str
+        """
+        # preliminary checks and assignments
         if word == '':
             return ''
 
@@ -354,10 +391,12 @@ class PorterStemmer:
         self.end = len(word) - 1
         self.start = 0
 
+        # list of procedures for the stemming
         self.remove_plurals()
         self.terminal_y_to_i()
         self.map_double_to_single_suffix()
         self.step3()
         self.step4()
         self.step5()
+        # returns the stemmed word
         return self.word[self.start: self.end + 1]
